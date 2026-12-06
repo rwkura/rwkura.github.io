@@ -5,14 +5,19 @@ permalink: /schedule/
 layout: archive
 ---
 
-<p class="shr-page-subtitle">Weekly Tuesday night runs from Cockle Bay Wharf Bird Fountain. Check the start times below
-  for special events.</p>
+<p class="shr-page-subtitle">Weekly Tuesday night runs from Cockle Bay Wharf Bird Fountain. Check the start times and
+  locations below for special events.</p>
 
 {% assign has_extra_long = false %}
+{% assign has_location = false %}
 {% for row in site.data.dates %}
 {% assign ex = row["Extra Long Course"] | default: "" | strip %}
 {% if ex != "" and ex != "N/A" %}
 {% assign has_extra_long = true %}
+{% endif %}
+{% assign loc = row["Location"] | default: "" | strip %}
+{% if loc != "" and loc != "N/A" %}
+{% assign has_location = true %}
 {% endif %}
 {% endfor %}
 
@@ -27,6 +32,7 @@ layout: archive
           <th>Short Course</th>
           <th>Long Course</th>
           {% if has_extra_long %}<th>Extra Long</th>{% endif %}
+          {% if has_location %}<th>Location</th>{% endif %}
         </tr>
       </thead>
       <tbody>
@@ -45,6 +51,7 @@ layout: archive
         {% assign short_val = row["Short Course"] | default: "" | strip %}
         {% assign long_val = row["Long Course"] | default: "" | strip %}
         {% assign extra_val = row["Extra Long Course"] | default: "" | strip %}
+        {% assign location_val = row["Location"] | default: "" | strip %}
         <tr{% if is_next %} class="is-next"{% endif %}>
           <td data-label="Date">
             <span class="shr-schedule__date">
@@ -69,6 +76,17 @@ layout: archive
           {% if has_extra_long %}
           <td class="shr-schedule__course shr-schedule__course--extra" data-label="Extra Long">
             {% include schedule-course.html value=extra_val %}
+          </td>
+          {% endif %}
+          {% if has_location %}
+          <td class="shr-schedule__location" data-label="Location">
+            {% if location_val != "" and location_val != "N/A" %}
+            <span class="shr-schedule__location-special">{% include icon.html name='map-pin' %} {{ location_val }}</span>
+            {% elsif is_running %}
+            <span class="shr-schedule__location-default">Cockle Bay Wharf</span>
+            {% else %}
+            <span class="shr-schedule__na">&mdash;</span>
+            {% endif %}
           </td>
           {% endif %}
         </tr>

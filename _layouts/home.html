@@ -25,7 +25,8 @@ layout: archive
       </div>
       <h2 class="shr-next-run__title">{% include schedule-date.html date=next_date_raw %} at {{ site.data.dates[0].Time }}</h2>
       {% assign next_run_time = site.data.dates[0].Time | downcase | strip %}
-      <p class="shr-next-run__sub">Cockle Bay Wharf Bird Fountain, Darling Harbour{% if next_run_time == "6:00pm" %}
+      {% assign next_run_location = site.data.dates[0]["Location"] | default: "" | strip %}
+      <p class="shr-next-run__sub">{% if next_run_location != "" and next_run_location != "N/A" %}<span class="shr-next-run__location">{% include icon.html name='map-pin' %} {{ next_run_location }}</span>{% else %}Cockle Bay Wharf Bird Fountain, Darling Harbour{% endif %}{% if next_run_time == "6:00pm" %}
         &middot; Runs leave 6:15pm{% endif %}</p>
     </div>
     <div class="shr-next-run__routes">

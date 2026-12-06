@@ -472,6 +472,14 @@ a {
     font-size: 0.96rem;
   }
 
+  &__location {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: 600;
+    color: var(--shr-blue-dark);
+  }
+
   &__routes {
     display: flex;
     flex-wrap: wrap;
@@ -886,6 +894,20 @@ table.shr-schedule {
     }
   }
 
+  .shr-schedule__location-special {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    color: var(--shr-blue-dark);
+    white-space: nowrap;
+  }
+
+  .shr-schedule__location-default {
+    color: var(--shr-muted);
+    white-space: nowrap;
+  }
+
   .shr-schedule__na {
     color: #b5b0a6;
   }
@@ -934,7 +956,8 @@ table.shr-schedule {
       margin-bottom: 0.25rem;
     }
 
-    td.shr-schedule__course {
+    td.shr-schedule__course,
+    td.shr-schedule__location {
       grid-column: 1 / -1;
       gap: 0.6rem;
 

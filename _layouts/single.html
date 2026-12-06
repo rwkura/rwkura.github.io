@@ -38,8 +38,8 @@ layout: default
             <a href="{{ page.url | absolute_url }}" itemprop="url">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</a>
           </h1>
           {%- endif %}
-          {% if page.distance %}
-            <p class="shr-single-meta">{{ page.distance }}</p>
+          {% if page.distance or page.location %}
+            <p class="shr-single-meta">{% if page.distance %}{{ page.distance }}{% endif %}{% if page.distance and page.location %} &middot; {% endif %}{% if page.location %}Start: {{ page.location }}{% endif %}</p>
           {% endif %}
           {% include page__meta.html %}
         </header>

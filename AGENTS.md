@@ -64,11 +64,11 @@ bundle exec jekyll serve --livereload
 ## Content Conventions & Gotchas
 
 ### 1. Weekly Schedule (`_data/dates.csv`)
-Columns: `Date,Time,Status,Short Course,Long Course,Extra Long Course`
+Columns: `Date,Time,Status,Short Course,Long Course,Extra Long Course,Location`
 
 - **Exact status string:** Running weeks **must** use `We are running!` — both `_layouts/home.html` and `_pages/schedule.html` compare `Status == "We are running!"`. Non-running weeks use descriptive text such as `Not running - holiday break!`.
 - **Single-quoted course links:** Always use single quotes for `href` in `_data/dates.csv`, e.g. `<a href='/courses/gardens-short/'>Gardens Short</a>` (or `N/A` / empty). `_layouts/home.html` extracts the course URL using `split:"href='"` to look up distances, so double quotes will break homepage distance badges.
-- **Extra Long column:** Hidden automatically on `/schedule/` unless at least one row has a non-empty, non-`N/A` value.
+- **Extra Long & Location columns:** Both are hidden automatically on `/schedule/` unless at least one row has a non-empty, non-`N/A` value. When `Location` is set on row 2, the homepage Next Run banner displays it instead of Cockle Bay Wharf Bird Fountain.
 - **Auto-deletion of row 2:** Because `.github/workflows/removeRow.yml` runs `sed -i '2d'`, row 2 must always be the upcoming Tuesday (no blank lines at the top), and the file should keep a trailing newline.
 
 ### 2. Courses (`_courses/<slug>.md`)
